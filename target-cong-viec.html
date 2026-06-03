@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎯 Target Công Việc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #ff6b9d;
+      --pink-light: #ffb3d0;
+      --pink-pale: #fff0f6;
+      --purple: #c084fc;
+      --purple-light: #e9d5ff;
+      --yellow: #fde68a;
+      --yellow-dark: #f59e0b;
+      --green: #6ee7b7;
+      --green-dark: #10b981;
+      --sky: #7dd3fc;
+      --sky-dark: #0ea5e9;
+      --bg: #fff5fb;
+      --card: #ffffff;
+      --text: #3d2052;
+      --text-soft: #9d6bb5;
+      --shadow: 0 8px 32px rgba(192, 132, 252, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,107,157,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(192,132,252,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(125,211,252,0.08) 0%, transparent 60%);
+    }
+
+    /* Floating deco */
+    .deco {
+      position: fixed; pointer-events: none; z-index: 0; font-size: 1.6rem; opacity: 0.18;
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .deco:nth-child(1) { top: 6%; left: 4%; animation-delay: 0s; }
+    .deco:nth-child(2) { top: 12%; right: 6%; animation-delay: 1.2s; }
+    .deco:nth-child(3) { top: 45%; left: 2%; animation-delay: 2.4s; }
+    .deco:nth-child(4) { bottom: 18%; right: 4%; animation-delay: 0.8s; }
+    .deco:nth-child(5) { bottom: 8%; left: 8%; animation-delay: 1.8s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: slideDown 0.6s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header .emoji-title { font-size: 2.8rem; display: block; margin-bottom: 4px; }
+    .header h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .header p {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Progress ring summary */
+    .summary-card {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c084fc 60%, #7dd3fc 100%);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 40px rgba(255,107,157,0.3);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      animation: slideDown 0.7s cubic-bezier(.34,1.56,.64,1) 0.1s both;
+      color: white;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 80px; height: 80px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(255,255,255,0.3); stroke-width: 8; }
+    .ring-fill {
+      fill: none;
+      stroke: white;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .ring-text {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .summary-info h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .summary-info p { font-size: 0.85rem; opacity: 0.9; line-height: 1.4; }
+
+    /* Task cards */
+    .tasks-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .task-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2.5px solid transparent;
+      animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+      position: relative;
+      overflow: hidden;
+    }
+    .task-card:nth-child(1) { animation-delay: 0.15s; }
+    .task-card:nth-child(2) { animation-delay: 0.25s; }
+    .task-card:nth-child(3) { animation-delay: 0.35s; }
+    .task-card:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .task-card:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 16px 40px rgba(192,132,252,0.22); }
+    .task-card:active { transform: scale(0.98); }
+
+    .task-card.done {
+      border-color: var(--green-dark);
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+    }
+    .task-card.done::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(110,231,183,0.1), transparent);
+      pointer-events: none;
+    }
+
+    .task-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .task-card:hover .task-icon { transform: rotate(-8deg) scale(1.08); }
+
+    .task-info { flex: 1; }
+    .task-info h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+    .task-info .sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    /* Status badge */
+    .status-badge {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .status-badge.pending {
+      border-color: var(--pink-light);
+      background: var(--pink-pale);
+      color: var(--pink);
+    }
+    .status-badge.done {
+      border-color: var(--green-dark);
+      background: #d1fae5;
+      color: var(--green-dark);
+    }
+
+    /* Color themes per card */
+    .task-card[data-id="1"] .task-icon { background: linear-gradient(135deg, #fde68a, #fcd34d); }
+    .task-card[data-id="2"] .task-icon { background: linear-gradient(135deg, #fbcfe8, #f9a8d4); }
+    .task-card[data-id="3"] .task-icon { background: linear-gradient(135deg, #a5f3fc, #7dd3fc); }
+    .task-card[data-id="4"] .task-icon { background: linear-gradient(135deg, #d8b4fe, #c084fc); }
+
+    /* Confetti burst */
+    .confetti-wrap {
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 1.2s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Done celebration */
+    .all-done-banner {
+      background: linear-gradient(135deg, #fde68a, #f9a8d4, #a5f3fc);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      display: none;
+      animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) both;
+      box-shadow: 0 8px 28px rgba(253,230,138,0.4);
+    }
+    .all-done-banner h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    /* Reset btn */
+    .reset-btn {
+      display: block;
+      margin: 22px auto 0;
+      background: none;
+      border: 2px solid var(--pink-light);
+      border-radius: 50px;
+      padding: 8px 24px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .reset-btn:hover {
+      background: var(--pink-pale);
+      border-color: var(--pink);
+      color: var(--pink);
+      transform: scale(1.04);
+    }
+
+    /* Note area */
+    .note-section {
+      margin-top: 22px;
+      background: white;
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      animation: slideDown 0.7s cubic-bezier(.34,1.56,.64,1) 0.5s both;
+    }
+    .note-section label {
+      font-family: 'Baloo 2', cursive;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .note-section textarea {
+      width: 100%;
+      border: 2px solid var(--purple-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fdf4ff;
+      line-height: 1.5;
+    }
+    .note-section textarea:focus { border-color: var(--purple); }
+    .note-section textarea::placeholder { color: var(--text-soft); }
+  </style>
+</head>
+<body>
+
+<!-- Floating deco -->
+<div class="deco">🌸</div>
+<div class="deco">✨</div>
+<div class="deco">🌟</div>
+<div class="deco">🎀</div>
+<div class="deco">💫</div>
+
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="emoji-title">🎯</span>
+    <h1>Target Công Việc của Kim Phúc</h1>
+    <p>Tick từng mục tiêu để tiến gần hơn đến thành công! 🌈</p>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-card">
+    <div class="ring-wrap">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle class="ring-bg" cx="40" cy="40" r="35"/>
+        <circle class="ring-fill" id="ringFill" cx="40" cy="40" r="35"/>
+      </svg>
+      <div class="ring-text" id="ringText">0/4</div>
+    </div>
+    <div class="summary-info">
+      <h2 id="summaryTitle">Bắt đầu thôi! 💪</h2>
+      <p id="summaryDesc">Nhấn vào từng mục tiêu khi bạn hoàn thành nhé. Cố lên bạn ơi! 🥰</p>
+    </div>
+  </div>
+
+  <!-- All done banner -->
+  <div class="all-done-banner" id="allDoneBanner">
+    <h2>🎉 Hoàn thành tất cả rồi! 🎉</h2>
+    <p style="color:#6b21a8; font-size:0.88rem; margin-top:4px;">Bạn thật tuyệt vời! Chúc mừng bạn nhé~ 🌟💖</p>
+  </div>
+
+  <!-- Task cards -->
+  <div class="tasks-grid" id="taskGrid"></div>
+
+  <!-- Note -->
+  <div class="note-section">
+    <label>📝 Ghi chú thêm</label>
+    <textarea rows="3" placeholder="Viết ghi chú của bạn ở đây... (ví dụ: hạn nộp, trung tâm thi, số điện thoại...)" id="noteInput"></textarea>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">🔄 Làm mới tất cả</button>
+
+</div>
+
+<script>
+  const TASKS = [
+    {
+      id: 1,
+      emoji: '📄',
+      title: 'Đối chiếu bằng tốt nghiệp THPT',
+      sub: 'Kiểm tra & xác nhận bằng tốt nghiệp',
+    },
+    {
+      id: 2,
+      emoji: '⭐',
+      title: 'Tăng điểm rèn luyện',
+      sub: 'Tham gia hoạt động & nộp minh chứng',
+    },
+    {
+      id: 3,
+      emoji: '💻',
+      title: 'Chứng chỉ tin học cơ bản',
+      sub: 'Đăng ký & hoàn thành thi chứng chỉ',
+    },
+    {
+      id: 4,
+      emoji: '🖥️',
+      title: 'Chứng chỉ tin học nâng cao',
+      sub: 'Học & thi chứng chỉ nâng cao',
+    },
+  ];
+
+  const MESSAGES = [
+    ['Bắt đầu thôi! 💪', 'Nhấn vào từng mục tiêu khi bạn hoàn thành nhé. Cố lên bạn ơi! 🥰'],
+    ['Đang tiến bộ rồi! 🌱', 'Tuyệt vời lắm, tiếp tục phấn đấu nhé! ✨'],
+    ['Giỏi quá vậy! 🌸', 'Hơn nửa chặng đường rồi, sắp xong thôi! 💫'],
+    ['Sắp hoàn thành rồi! 🔥', 'Chỉ còn 1 bước nữa thôi, cố lên! 🎀'],
+    ['Hoàn thành tất cả! 🎉', 'Bạn đã làm được rồi, thật tuyệt vời! 🌈'],
+  ];
+
+  const COLORS = ['#ff6b9d','#c084fc','#f59e0b','#10b981','#7dd3fc','#fb923c'];
+  let state = JSON.parse(localStorage.getItem('targetState') || '{"done":[]}');
+
+  function saveState() {
+    localStorage.setItem('targetState', JSON.stringify(state));
+    const note = document.getElementById('noteInput').value;
+    localStorage.setItem('targetNote', note);
+  }
+
+  function render() {
+    const grid = document.getElementById('taskGrid');
+    grid.innerHTML = '';
+
+    TASKS.forEach(task => {
+      const isDone = state.done.includes(task.id);
+      const card = document.createElement('div');
+      card.className = 'task-card' + (isDone ? ' done' : '');
+      card.setAttribute('data-id', task.id);
+      card.innerHTML = `
+        <div class="task-icon">${task.emoji}</div>
+        <div class="task-info">
+          <h3>${isDone ? '<s style="opacity:0.5">' + task.title + '</s>' : task.title}</h3>
+          <div class="sub">${task.sub}</div>
+        </div>
+        <div class="status-badge ${isDone ? 'done' : 'pending'}">
+          ${isDone ? '✓' : '○'}
+        </div>
+      `;
+      card.addEventListener('click', () => toggleTask(task.id));
+      grid.appendChild(card);
+    });
+
+    updateSummary();
+  }
+
+  function toggleTask(id) {
+    const idx = state.done.indexOf(id);
+    if (idx === -1) {
+      state.done.push(id);
+      spawnConfetti();
+    } else {
+      state.done.splice(idx, 1);
+    }
+    saveState();
+    render();
+  }
+
+  function updateSummary() {
+    const count = state.done.length;
+    const total = TASKS.length;
+    const pct = count / total;
+    const circumference = 2 * Math.PI * 35; // ~220
+    const offset = circumference * (1 - pct);
+
+    document.getElementById('ringFill').style.strokeDashoffset = offset;
+    document.getElementById('ringText').textContent = count + '/' + total;
+
+    const [title, desc] = MESSAGES[count];
+    document.getElementById('summaryTitle').textContent = title;
+    document.getElementById('summaryDesc').textContent = desc;
+
+    const banner = document.getElementById('allDoneBanner');
+    banner.style.display = count === total ? 'block' : 'none';
+  }
+
+  function spawnConfetti() {
+    const wrap = document.getElementById('confettiWrap');
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = (10 + Math.random() * 80) + '%';
+      c.style.top = '-10px';
+      c.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      c.style.animationDelay = (Math.random() * 0.5) + 's';
+      c.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
+      c.style.width = (6 + Math.random() * 6) + 'px';
+      c.style.height = (6 + Math.random() * 6) + 'px';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      wrap.appendChild(c);
+      setTimeout(() => c.remove(), 1600);
+    }
+  }
+
+  function resetAll() {
+    if (!confirm('Bạn có muốn làm mới tất cả không? 🌸')) return;
+    state = { done: [] };
+    saveState();
+    render();
+  }
+
+  // Load note
+  window.addEventListener('load', () => {
+    const saved = localStorage.getItem('targetNote') || '';
+    document.getElementById('noteInput').value = saved;
+    document.getElementById('noteInput').addEventListener('input', saveState);
+    render();
+
+    // animate ring on load
+    setTimeout(() => updateSummary(), 200);
+  });
+</script>
+</body>
+</html>
